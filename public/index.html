@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math Blitz — Competitive Math Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Username Modal -->
+  <div id="usernameModal" class="modal-overlay">
+    <div class="modal">
+      <h2>Welcome to Math Blitz</h2>
+      <p>Choose a display name to compete</p>
+      <form id="usernameForm">
+        <input type="text" id="usernameInput" placeholder="Your name..." maxlength="20" autocomplete="off" required>
+        <button type="submit">Join Game</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="hidden">
+    <header>
+      <div class="logo">Math Blitz</div>
+      <div class="header-meta">
+        <span id="playerCount" class="badge">0 online</span>
+        <span id="currentUser" class="badge user-badge"></span>
+        <button id="restartBtn" class="header-btn restart-btn" title="Change name &amp; rejoin">Restart</button>
+        <button id="resetGameBtn" class="header-btn reset-btn" title="Reset all scores &amp; start over">Reset Game</button>
+        <button id="disconnectBtn" class="header-btn disconnect-btn" title="Leave game">Disconnect</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="quiz-area">
+        <div class="round-info">
+          <span id="roundNumber">Round 1</span>
+          <span id="difficultyBadge" class="difficulty-badge">easy</span>
+          <span id="categoryBadge" class="category-badge"></span>
+        </div>
+
+        <div id="timerBar" class="timer-bar">
+          <div id="timerFill" class="timer-fill"></div>
+        </div>
+
+        <div id="questionDisplay" class="question-display">
+          Waiting for first question...
+        </div>
+
+        <div id="winnerBanner" class="winner-banner hidden">
+          <div class="winner-text">
+            <span class="trophy">&#127942;</span>
+            <span id="winnerName"></span> got it!
+          </div>
+          <div id="correctAnswer" class="correct-answer"></div>
+          <div class="next-hint">Next question coming soon...</div>
+        </div>
+
+        <div id="timeoutBanner" class="timeout-banner hidden">
+          <div class="timeout-text">Time's up! Nobody answered.</div>
+          <div id="timeoutAnswer" class="correct-answer"></div>
+        </div>
+
+        <form id="answerForm" class="answer-form">
+          <input type="text" id="answerInput" placeholder="Your answer..." autocomplete="off" inputmode="numeric">
+          <button type="submit" id="submitBtn">Submit</button>
+        </form>
+
+        <div id="feedback" class="feedback hidden"></div>
+      </div>
+
+      <aside class="leaderboard-panel">
+        <h3>Leaderboard</h3>
+        <ol id="leaderboardList" class="leaderboard-list">
+          <li class="empty-state">No scores yet</li>
+        </ol>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="connection-status">
+        <span id="connectionDot" class="dot dot-connected"></span>
+        <span id="connectionText">Connected</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
