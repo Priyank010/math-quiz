@@ -4,7 +4,7 @@ A real-time competitive math quiz where multiple users see the same problem and 
 
 ## Live Demo
 
-**[https://math-blitz.onrender.com](https://math-blitz.onrender.com)** *(URL will be updated after deployment)*
+**[https://math-quiz-3s01.onrender.com](https://math-quiz-3s01.onrender.com)**
 
 ## Features
 
